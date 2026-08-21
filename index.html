@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>모바일 3D 에임 트레이너 (1인칭 뷰)</title>
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAAZkklEQVR4nO3dfXBU1f0G8Gfv3c3uJptsCCFAbDG8yEuDECnTCSgGRhgg5U0oIIJthRkLAWmhBZWKaO1kOoJUioW0QIWBysDgVCjYjiM0vLcKlPfWgDRoQIhJCGyS3c3u3vP7A89lN9kkG6G/ujnPZ2YH3ezePXv33uee871vFiGEABEpSftfN4CI/ncYAEQKYwAQKYwBQKQwBgCRwhgARApjABApjAFApDAGAJHCGABECmMAECmMAUCkMAYAkcIYAEQKYwAQKYwBQKQwBgCRwhgARApjABApjAFApDAGAJHCGABECmMAECmMAUCkMAYAkcIYAEQKYwAQKYwBQKQwBgCRwhgARApjABApjAFApDAGAJHCGABECmMAECmMAUCkMAYAkcIYAEQKYwAQKYwBQKQwBgCRwhgARApjABApjAFApDAGAJHCGABECmMAECmMAUCkMAYAkcIYAEQKYwAQKYwBQKQwBgCRwhgARApjABApjAFApDAGAJHCGABECmMAECmMAUCkMAYAkcIYAEQKYwAQKYwBQKQwBgCRwhgARApjABApjAFApDAGAJHCGABECmMAECmMAUCkMAYAkcIYAEQKYwAQKYwBQKQwBgCRwhgARApjABApjAFApDAGAJHCGABECmMAECmMAUCkMAYAkcIYAEQKYwAQKYwBQKQwBgCRwhgARApjABApjAFApDAGAJHCGABECmMAECmMAUCkMAYAkcIYAEQKYwAQKYwBQKQwBgCRwhgARApjABApjAFApDAGAJHCGABECmMAECmMAUCkMAYAkcIYAEQKYwAQKYwBQKQwBgCRwhgARApjABApjAHwpWAwiFAodFfTEEIgGAxCCHGPWnXvNPf9hBCtetwNwzAQDAa/8nub+nw53a/avq/zb/ffZBGqfeNWkgu9xWKBxWKJ+JthGFGfb2o6rRHrNJubrqYx31ua77HM57asTS8hrdmavfTSS1i7di2A2yu2ZLFYoGla1AVFPi+nc+3aNRQUFODDDz+MOp3WPGIh29bUI3w+LFq0CJs3b27ULgDwer24fv06vvjii2Yf5eXl8Hg8zc5nwzDMR/g8lp+5f/9+zJ07F1VVVeZ7YxEIBFBWVoba2tqI5+V0Dx06hLlz56KioiJiui3NZ/n+48eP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">
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            margin: 0;
+            padding: 0;
+        }
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #0b0c10;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        #canvas-container {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+        
+        /* 크로스헤어 (조준점 - 비조준 시에만 표시됨) */
+        #crosshair {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 16px;
+            height: 16px;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            pointer-events: none;
+            transition: opacity 0.15s, transform 0.08s;
+        }
+        #crosshair::before, #crosshair::after {
+            content: '';
+            position: absolute;
+            background-color: #00ffcc;
+            box-shadow: 0 0 5px #00ffcc;
+        }
+        /* 가로선 */
+        #crosshair::before {
+            top: 50%;
+            left: -6px;
+            width: 28px;
+            height: 2px;
+            transform: translateY(-50%);
+        }
+        /* 세로선 */
+        #crosshair::after {
+            left: 50%;
+            top: -6px;
+            width: 2px;
+            height: 28px;
+            transform: translateX(-50%);
+        }
+
+        /* 상태 창 UI */
+        #hud {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            color: #fff;
+            font-size: 14px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            z-index: 10;
+            pointer-events: none;
+            background: rgba(10, 15, 30, 0.7);
+            padding: 12px 18px;
+            border-radius: 8px;
+            border-left: 4px solid #00ffcc;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            font-variant-numeric: tabular-nums;
+            backdrop-filter: blur(4px);
+        }
+        #hud div {
+            margin-bottom: 4px;
+        }
+        #hud div:last-child {
+            margin-bottom: 0;
+        }
+        .highlight {
+            color: #00ffcc;
+            text-shadow: 0 0 5px rgba(0, 255, 204, 0.5);
+        }
+
+        /* 모바일 터치 패드 */
+        #touch-zone {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+        }
+
+        /* 모바일 컨트롤 버튼 레이아웃 */
+        .control-btn {
+            position: absolute;
+            z-index: 10;
+            border: none;
+            border-radius: 50%;
+            background: rgba(15, 23, 42, 0.65);
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            touch-action: none;
+            transition: transform 0.05s, background-color 0.1s, border-color 0.1s;
+        }
+        .control-btn:active {
+            background: rgba(0, 255, 204, 0.4);
+            transform: scale(0.92);
+        }
+
+        /* 버튼별 위치 및 크기 설정 */
+        #btn-fire {
+            right: 35px;
+            bottom: 35px;
+            width: 105px;
+            height: 105px;
+            background: rgba(239, 68, 68, 0.4);
+            border: 2px solid #ef4444;
+            font-size: 20px;
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
+        }
+        #btn-fire:active {
+            background: rgba(239, 68, 68, 0.7);
+        }
+        #btn-aim {
+            right: 160px;
+            bottom: 45px;
+            width: 75px;
+            height: 75px;
+            border: 2px solid #00ffcc;
+        }
+        #btn-aim.active-zoom {
+            background: rgba(0, 255, 204, 0.45);
+            border-color: #fff;
+        }
+        #btn-reload {
+            right: 45px;
+            bottom: 160px;
+            width: 70px;
+            height: 70px;
+            border: 2px solid #eab308;
+            font-size: 14px;
+        }
+        #btn-weapon {
+            right: 140px;
+            bottom: 145px;
+            width: 70px;
+            height: 70px;
+            border: 2px solid #a855f7;
+            font-size: 13px;
+        }
+
+        /* 하단 가이드 텍스트 */
+        #instructions {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 12px;
+            z-index: 10;
+            pointer-events: none;
+            text-align: center;
+            background: rgba(0,0,0,0.6);
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* 피격/사격 오버레이 */
+        #damage-flash {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+            background: radial-gradient(circle, rgba(0,255,204,0) 40%, rgba(0,255,204,0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.08s;
+        }
+        
+        /* 저격 스코프 가림막 (실제 저격용 조준경 밀도트 그래픽 탑재) */
+        #sniper-scope-hud {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 8;
+            pointer-events: none;
+            /* 바깥쪽은 검게 처리하여 시야를 저격경 안으로 한정 */
+            background: radial-gradient(circle, rgba(0,0,0,0) 32%, rgba(5,5,10,0.98) 55%);
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* 정밀 저격경용 원형 글래스 컨테이너 */
+        #scope-reticle-container {
+            width: 75vh;
+            height: 75vh;
+            max-width: 90vw;
+            max-height: 90vw;
+            border: 4px solid #1a1e24;
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(0, 255, 204, 0.2), inset 0 0 20px rgba(0, 255, 204, 0.15);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background-color: rgba(0, 255, 204, 0.02);
+        }
+        
+        #scope-reticle-container svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* 로딩/시작 오버레이 */
+        #start-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 11, 20, 0.96);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-align: center;
+        }
+        #start-screen h1 {
+            font-size: 32px;
+            color: #00ffcc;
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px rgba(0,255,204,0.6);
+            letter-spacing: 2px;
+        }
+        #start-screen p {
+            font-size: 14px;
+            color: #8892b0;
+            margin-bottom: 30px;
+            line-height: 1.7;
+            max-width: 85%;
+        }
+        #btn-start {
+            padding: 16px 45px;
+            font-size: 18px;
+            background: transparent;
+            border: 2px solid #00ffcc;
+            color: #00ffcc;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+            box-shadow: 0 0 15px rgba(0,255,204,0.2);
+        }
+        #btn-start:hover {
+            background: #00ffcc;
+            color: #0b0c10;
+            box-shadow: 0 0 25px rgba(0,255,204,0.6);
+        }
+    </style>
+    <!-- Three.js 라이브러리 추가 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+    <div id="start-screen">
+        <h1>3D CYBER AIM TRAINER V2</h1>
+        <p>
+            1인칭 3D 리얼 총기 모델링이 적용된 에임 트레이너입니다.<br>
+            <strong>조준 버튼을 누르면 실제 총기의 스코프 정중앙으로 조준(ADS)합니다.</strong><br>
+            <br>
+            <strong>[PC 단축키]</strong> 사격: 마우스 왼쪽클릭 | 조준: 오른쪽클릭 | 장전: R | 무기교체: Q
+        </p>
+        <button id="btn-start">훈련 시작</button>
+    </div>
+
+    <div id="canvas-container"></div>
+    <div id="crosshair"></div>
+    <div id="touch-zone"></div>
+    <div id="damage-flash"></div>
+    
+    <!-- 저격 전용 원형 스코프 레이아웃 (올려주신 사진 속 전술용 스코프와 눈금선을 1:1로 복사하여 구현) -->
+    <div id="sniper-scope-hud">
+        <div id="scope-reticle-container">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <!-- 바깥 가이드 링 -->
+                <circle cx="50" cy="50" r="46" stroke="#00ffcc" stroke-width="0.3" fill="none" opacity="0.4" />
+                <circle cx="50" cy="50" r="30" stroke="#00ffcc" stroke-width="0.2" fill="none" opacity="0.25" />
+                
+                <!-- 메인 크로스헤어 십자 가로/세로 기둥선 -->
+                <line x1="4" y1="50" x2="96" y2="50" stroke="#00ffcc" stroke-width="0.4" opacity="0.8"/>
+                <line x1="50" y1="4" x2="50" y2="96" stroke="#00ffcc" stroke-width="0.4" opacity="0.8"/>
+                
+                <!-- 전술 정밀 십자선 해시 표시 (밀도트 눈금 가로축) -->
+                <!-- 5단위로 큰 기둥, 1단위로 작은 기둥 배치 -->
+                <!-- 좌측 눈금 -->
+                <line x1="45" y1="48.5" x2="45" y2="51.5" stroke="#00ffcc" stroke-width="0.3" />
+                <line x1="40" y1="47.5" x2="40" y2="52.5" stroke="#00ffcc" stroke-width="0.4" />
+                <line x1="35" y1="48.5" x2="35" y2="51.5" stroke="#00ffcc" stroke-width="0.3" />
+                <line x1="30" y1="47" x2="30" y2="53" stroke="#00ffcc" stroke-width="0.5" />
+                <line x1="25" y1="48.5" x2="25" y2="51.5" stroke="#00ffcc" stroke-width="0.3" />
+                <line x1="20" y1="47.5" x2="20" y2="52.5" stroke="#00ffcc" stroke-width="0.4" />
+                <line x1="15" y1="48.5" x2="15" y2="51.5" stroke="#00ffcc" stroke-width="0.3" />
+                <line x1="10" y1="47" x2="10" y2="53" stroke="#00ffcc" stroke-width="0.5" />
+                
+                <!-- 우측 눈금 -->
+                <line x1="55" y1="48.5" x2="55" y2="51.5" stroke="#00ffcc" stroke-width="0.3" />
+                <line x1="60" y1="47.5" x2="60" y2="52.5" stroke="#00ffcc" stroke-width="0.4" />
+                <line x1="65" y1="48.5" x2="65" y2="51.5" stroke="#00ffcc" stroke-width="0.3" />
+                <line x1="70" y1="47" x2="70" y2="53" stroke="#00ffcc" stroke-width="0.5" />
+                <line x1="75" y1="48.5" x2="75" y2="51.5" stroke="#00ffcc" stroke-width="0.3" />
+                <line x1="80" y1="47.5" x2="80" y2="52.5" stroke="#00ffcc" stroke-width="0.4" />
+                <line x1="85" y1="48.5" x2="85" y2="51.5" stroke="#00ffcc" stroke-width="0.3" />
+                <line x1="90" y1="47" x2="90" y2="53" stroke="#00ffcc" stroke-width="0.5" />
+
+                <!-- 상단 눈금 -->
+                <line x1="48.5" y1="45" x2="51.5" y2="45" stroke="#00ffcc" stroke-width="0.3" />
+                <line x1="47.5" y1="40" x2="52.5" y2="40" stroke="#00ffcc" stroke-width="0.4" />
+                <line x1="48.5" y1="35" x2="51.5" y2="35" stroke="#00ffcc" stroke-width="0.3" />
+                <line x1="47" y1="30" x2="53" y2="30" stroke="#00ffcc" stroke-width="0.5" />
+                <line x1="48.5" y1="25" x2="51.5" y2="25" stroke="#00ffcc" stroke-width="0.3" />
+                <line x1="47.5" y1="20" x2="52.5" y2="20" stroke="#00ffcc" stroke-width="0.4" />
+                <line x1="48.5" y1="15" x2="51.5" y2="15" stroke="#00ffcc" stroke-width="0.3" />
+                <line x1="47" y1="10" x2="53" y2="10" stroke="#00ffcc" stroke-width="0.5" />
+
+                <!-- 하단 탄도 낙하 보정형 트리 눈금 (Christmas Tree Reticle) -->
+                <line x1="48.5" y1="55" x2="51.5" y2="55" stroke="#00ffcc" stroke-width="0.3" />
+                <line x1="47.5" y1="60" x2="52.5" y2="60" stroke="#00ffcc" stroke-width="0.4" />
+                <line x1="48.5" y1="65" x2="51.5" y2="65" stroke="#00ffcc" stroke-width="0.3" />
+                <line x1="47" y1="70" x2="53" y2="70" stroke="#00ffcc" stroke-width="0.5" />
+                <line x1="48.5" y1="75" x2="51.5" y2="75" stroke="#00ffcc" stroke-width="0.3" />
+                <line x1="47.5" y1="80" x2="52.5" y2="80" stroke="#00ffcc" stroke-width="0.4" />
+                <line x1="48.5" y1="85" x2="51.5" y2="85" stroke="#00ffcc" stroke-width="0.3" />
+                <line x1="47" y1="90" x2="53" y2="90" stroke="#00ffcc" stroke-width="0.5" />
+
+                <!-- 낙하 분산도 보조 도트 세트 (사진의 격자 그리드 영역) -->
+                <circle cx="40" cy="60" r="0.4" fill="#00ffcc" opacity="0.6"/>
+                <circle cx="60" cy="60" r="0.4" fill="#00ffcc" opacity="0.6"/>
+                <circle cx="30" cy="70" r="0.4" fill="#00ffcc" opacity="0.6"/>
+                <circle cx="70" cy="70" r="0.4" fill="#00ffcc" opacity="0.6"/>
+                <circle cx="20" cy="80" r="0.4" fill="#00ffcc" opacity="0.6"/>
+                <circle cx="80" cy="80" r="0.4" fill="#00ffcc" opacity="0.6"/>
+
+                <!-- 정밀 저격용 중심 점 (Center Pin-point Red Dot) -->
+                <circle cx="50" cy="50" r="0.5" fill="#ff2255" />
+            </svg>
+        </div>
+    </div>
+
+    <div id="hud">
+        <div>무기: <span id="txt-weapon" class="highlight">라이플</span></div>
+        <div>탄약: <span id="txt-ammo" class="highlight">30 / 30</span></div>
+        <div>점수: <span id="txt-score" class="highlight">0</span></div>
+    </div>
+
+    <button class="control-btn" id="btn-fire">사격</button>
+    <button class="control-btn" id="btn-aim">조준</button>
+    <button class="control-btn" id="btn-reload">장전</button>
+    <button class="control-btn" id="btn-weapon">무기<br>교체</button>
+
+    <div id="instructions">화면 드래그: 시점 조작 | 버튼 & 단축키 가능</div>
+
+    <script>
+        // --- 오디오 효과음 합성기 (화이트 노이즈 및 필터 스윕 방식을 사용한 실제 같은 총기 소리 구현) ---
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            // 노이즈 버퍼 생성 (실제 폭발음/격발성 노이즈를 만드는데 최적화)
+            function createNoiseBuffer(duration) {
+                const bufferSize = audioCtx.sampleRate * duration;
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = Math.random() * 2 - 1;
+                }
+                return buffer;
+            }
+
+            if (type === 'fire-rifle') {
+                // 노이즈 격발부
+                const noise = audioCtx.createBufferSource();
+                noise.buffer = createNoiseBuffer(0.18);
+                
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(1400, audioCtx.currentTime);
+                filter.frequency.exponentialRampToValueAtTime(10, audioCtx.currentTime + 0.12);
+
+                const gain = audioCtx.createGain();
+                gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+
+                // 금속성 타격 톤 추가 (사이드 오실레이터)
+                const osc = audioCtx.createOscillator();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(40, audioCtx.currentTime + 0.08);
+
+                const oscGain = audioCtx.createGain();
+                oscGain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                oscGain.gain.linearRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.connect(oscGain);
+                oscGain.connect(audioCtx.destination);
+
+                noise.start();
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.15);
+
+            } else if (type === 'fire-sniper') {
+                // 묵직하고 강렬한 대구경 저격총 격발음 합성
+                const noise = audioCtx.createBufferSource();
+                noise.buffer = createNoiseBuffer(0.45);
+                
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(850, audioCtx.currentTime);
+                filter.frequency.exponentialRampToValueAtTime(8, audioCtx.currentTime + 0.35);
+
+                const gain = audioCtx.createGain();
+                gain.gain.setValueAtTime(0.7, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.42);
+
+                // 저역대 폭발 서브우퍼 베이스음 추가
+                const subOsc = audioCtx.createOscillator();
+                subOsc.type = 'sine';
+                subOsc.frequency.setValueAtTime(95, audioCtx.currentTime);
+                subOsc.frequency.exponentialRampToValueAtTime(25, audioCtx.currentTime + 0.25);
+
+                const subGain = audioCtx.createGain();
+                subGain.gain.setValueAtTime(0.5, audioCtx.currentTime);
+                subGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                subOsc.connect(subGain);
+                subGain.connect(audioCtx.destination);
+
+                noise.start();
+                subOsc.start();
+                subOsc.stop(audioCtx.currentTime + 0.45);
+
+            } else if (type === 'empty') {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(120, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.08);
+
+            } else if (type === 'reload-out') {
+                // 탄창 빼는 가벼운 기계 마찰음
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(450, audioCtx.currentTime);
+                osc.frequency.linearRampToValueAtTime(250, audioCtx.currentTime + 0.15);
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.15);
+
+            } else if (type === 'reload-in') {
+                // 탄창 결합 묵직한 마찰음
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+                osc.frequency.linearRampToValueAtTime(120, audioCtx.currentTime + 0.2);
+                gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.2);
+
+            } else if (type === 'reload-bolt') {
+                // 볼트 노리쇠 전진/장전 쇠 철컥음
+                const osc1 = audioCtx.createOscillator();
+                const osc2 = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                osc1.type = 'sawtooth';
+                osc1.frequency.setValueAtTime(800, audioCtx.currentTime);
+                osc2.type = 'triangle';
+                osc2.frequency.setValueAtTime(1100, audioCtx.currentTime);
+
+                gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.001, audioCtx.currentTime + 0.12);
+
+                osc1.connect(gain);
+                osc2.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc1.start();
+                osc2.start();
+                osc1.stop(audioCtx.currentTime + 0.12);
+                osc2.stop(audioCtx.currentTime + 0.12);
+            }
+        }
+
+        // --- 게임 기본 데이터 및 상태 설정 ---
+        const weapons = {
+            rifle: { name: "라이플", maxAmmo: 30, damage: 1, fov: 60, zoomFov: 32, fireDelay: 130, recoilCamera: 0.025, recoilWeapon: 0.12 },
+            sniper: { name: "스나이퍼", maxAmmo: 5, damage: 3, fov: 60, zoomFov: 10, fireDelay: 1000, recoilCamera: 0.07, recoilWeapon: 0.28 }
+        };
+        let currentWeaponKey = 'rifle';
+        let currentAmmo = weapons[currentWeaponKey].maxAmmo;
+        let score = 0;
+        let isZoomed = false;
+        let isReloading = false;
+        let reloadTimer = 0;
+        const reloadDuration = 1.2; // 총 장전 시간 (1.2초)
+        let lastFireTime = 0;
+
+        // --- UI 요소 바인딩 ---
+        const txtWeapon = document.getElementById('txt-weapon');
+        const txtAmmo = document.getElementById('txt-ammo');
+        const txtScore = document.getElementById('txt-score');
+        const crosshair = document.getElementById('crosshair');
+        const damageFlash = document.getElementById('damage-flash');
+        const sniperScopeHud = document.getElementById('sniper-scope-hud');
+
+        function updateHUD() {
+            txtWeapon.textContent = weapons[currentWeaponKey].name;
+            txtAmmo.textContent = isReloading ? "장전 중..." : `${currentAmmo} / ${weapons[currentWeaponKey].maxAmmo}`;
+            txtScore.textContent = score;
+        }
+
+        // --- Three.js 기초 설정 ---
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x0a0c14);
+        scene.fog = new THREE.FogExp2(0x0a0c14, 0.012);
+
+        // 카메라 설정
+        const camera = new THREE.PerspectiveCamera(weapons[currentWeaponKey].fov, window.innerWidth / window.innerHeight, 0.05, 1000);
+        camera.position.set(0, 1.6, 5);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        container.appendChild(renderer.domElement);
+
+        // --- 조명 추가 ---
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+        scene.add(ambientLight);
+
+        const mainLight = new THREE.DirectionalLight(0x00ffcc, 0.8);
+        mainLight.position.set(10, 20, 10);
+        mainLight.castShadow = true;
+        scene.add(mainLight);
+
+        // --- 바닥 및 벽 디자인 ---
+        const floorGeo = new THREE.PlaneGeometry(100, 100);
+        const floorMat = new THREE.MeshStandardMaterial({ 
+            color: 0x111625, 
+            roughness: 0.6,
+            metalness: 0.2
+        });
+        const floor = new THREE.Mesh(floorGeo, floorMat);
+        floor.rotation.x = -Math.PI / 2;
+        floor.receiveShadow = true;
+        scene.add(floor);
+
+        const gridHelper = new THREE.GridHelper(100, 50, 0x00ffcc, 0x1f2937);
+        gridHelper.position.y = 0.01;
+        scene.add(gridHelper);
+
+        const wallGeo = new THREE.PlaneGeometry(100, 40);
+        const wallMat = new THREE.MeshStandardMaterial({ 
+            color: 0x0c0f1d, 
+            roughness: 0.4,
+            metalness: 0.6
+        });
+        const wall = new THREE.Mesh(wallGeo, wallMat);
+        wall.position.set(0, 20, -30);
+        wall.receiveShadow = true;
+        scene.add(wall);
+
+        const wallGrid = new THREE.GridHelper(100, 50, 0x00ffcc, 0x111625);
+        wallGrid.rotation.x = Math.PI / 2;
+        wallGrid.position.set(0, 20, -29.9);
+        scene.add(wallGrid);
+
+
+        // --- 1인칭 3D 총기 모델 구성 및 애니메이션 ---
+        const weaponContainer = new THREE.Group();
+        camera.add(weaponContainer);
+        scene.add(camera);
+
+        // 힙파이어 기본 좌표
+        const hipfirePos = new THREE.Vector3(0.24, -0.22, -0.45);
+        
+        // 조준 모드 시 3D 모델 중심축 정렬 좌표계산값
+        const adsRiflePos = new THREE.Vector3(0, -0.062, -0.15); 
+        const adsSniperPos = new THREE.Vector3(0, -0.065, -0.15);
+
+        let targetWeaponPos = hipfirePos.clone();
+        let currentWeaponPos = hipfirePos.clone();
+        let targetWeaponRot = new THREE.Vector3(0, 0, 0);
+        let currentWeaponRot = new THREE.Vector3(0, 0, 0);
+
+        let weaponRecoilOffset = 0;
+        let weaponRecoilRotation = 0;
+        let weaponSwayX = 0;
+        let weaponSwayY = 0;
+
+        // 라이플 3D 모델
+        function createRifleModel() {
+            const rifleGroup = new THREE.Group();
+
+            const bodyGeo = new THREE.BoxGeometry(0.04, 0.06, 0.4);
+            const darkMetalMat = new THREE.MeshStandardMaterial({ color: 0x1e222b, roughness: 0.5, metalness: 0.8 });
+            const body = new THREE.Mesh(bodyGeo, darkMetalMat);
+            body.position.set(0, 0, -0.1);
+            rifleGroup.add(body);
+
+            const barrelGeo = new THREE.CylinderGeometry(0.01, 0.01, 0.25);
+            const silverMetalMat = new THREE.MeshStandardMaterial({ color: 0x7f8c8d, metalness: 0.9, roughness: 0.3 });
+            const barrel = new THREE.Mesh(barrelGeo, silverMetalMat);
+            barrel.rotation.x = Math.PI / 2;
+            barrel.position.set(0, 0.01, -0.35);
+            rifleGroup.add(barrel);
+
+            const magGeo = new THREE.BoxGeometry(0.03, 0.12, 0.06);
+            const mag = new THREE.Mesh(magGeo, darkMetalMat);
+            mag.position.set(0, -0.08, -0.12);
+            mag.rotation.x = -0.15;
+            rifleGroup.add(mag);
+
+            const stockGeo = new THREE.BoxGeometry(0.038, 0.07, 0.18);
+            const stock = new THREE.Mesh(stockGeo, darkMetalMat);
+            stock.position.set(0, -0.01, 0.15);
+            rifleGroup.add(stock);
+
+            const scopeBaseGeo = new THREE.BoxGeometry(0.025, 0.015, 0.08);
+            const scopeBase = new THREE.Mesh(scopeBaseGeo, darkMetalMat);
+            scopeBase.position.set(0, 0.04, -0.12);
+            rifleGroup.add(scopeBase);
+
+            const scopeRingGeo = new THREE.TorusGeometry(0.022, 0.003, 8, 24);
+            const scopeRing = new THREE.Mesh(scopeRingGeo, darkMetalMat);
+            scopeRing.position.set(0, 0.062, -0.12);
+            rifleGroup.add(scopeRing);
+
+            const redDotGeo = new THREE.SphereGeometry(0.003, 8, 8);
+            const redDotMat = new THREE.MeshBasicMaterial({ color: 0xff0033 });
+            const redDot = new THREE.Mesh(redDotGeo, redDotMat);
+            redDot.position.set(0, 0.062, -0.13);
+            rifleGroup.add(redDot);
+
+            return rifleGroup;
+        }
+
+        // 스나이퍼 3D 모델
+        function createSniperModel() {
+            const sniperGroup = new THREE.Group();
+
+            const bodyGeo = new THREE.BoxGeometry(0.045, 0.07, 0.55);
+            const greenCamoMat = new THREE.MeshStandardMaterial({ color: 0x2d3a31, roughness: 0.7, metalness: 0.3 });
+            const darkMetalMat = new THREE.MeshStandardMaterial({ color: 0x15181e, roughness: 0.5, metalness: 0.8 });
+            const body = new THREE.Mesh(bodyGeo, greenCamoMat);
+            body.position.set(0, 0, -0.1);
+            sniperGroup.add(body);
+
+            const barrelGeo = new THREE.CylinderGeometry(0.008, 0.012, 0.45);
+            const barrel = new THREE.Mesh(barrelGeo, darkMetalMat);
+            barrel.rotation.x = Math.PI / 2;
+            barrel.position.set(0, 0.01, -0.5);
+            sniperGroup.add(barrel);
+
+            const scopeGeo = new THREE.CylinderGeometry(0.018, 0.018, 0.18, 16);
+            const scope = new THREE.Mesh(scopeGeo, darkMetalMat);
+            scope.rotation.x = Math.PI / 2;
+            scope.position.set(0, 0.065, -0.1);
+            sniperGroup.add(scope);
+
+            const mountGeo = new THREE.BoxGeometry(0.012, 0.03, 0.04);
+            const mount = new THREE.Mesh(mountGeo, darkMetalMat);
+            mount.position.set(0, 0.04, -0.1);
+            sniperGroup.add(mount);
+
+            const boltGeo = new THREE.CylinderGeometry(0.005, 0.005, 0.05);
+            const bolt = new THREE.Mesh(boltGeo, darkMetalMat);
+            bolt.rotation.z = Math.PI / 2.5;
+            bolt.position.set(0.03, 0.02, 0.02);
+            sniperGroup.add(bolt);
+
+            const stockGeo = new THREE.BoxGeometry(0.04, 0.09, 0.22);
+            const stock = new THREE.Mesh(stockGeo, greenCamoMat);
+            stock.position.set(0, -0.01, 0.22);
+            sniperGroup.add(stock);
+
+            return sniperGroup;
+        }
+
+        let rifleModel = createRifleModel();
+        let sniperModel = createSniperModel();
+        
+        weaponContainer.add(rifleModel);
+        sniperModel.visible = false;
+        weaponContainer.add(sniperModel);
+
+        // --- 카메라 제어 및 반동 분리 변수 ---
+        let yaw = 0;             
+        let pitch = 0;           
+        let baseYaw = 0;         
+        let basePitch = 0;       
+        let recoilPitch = 0;     
+
+        const sensitivity = 0.0025;
+        let isPointerDown = false;
+        let previousTouch = { x: 0, y: 0 };
+
+        function handlePointerStart(x, y) {
+            isPointerDown = true;
+            previousTouch.x = x;
+            previousTouch.y = y;
+        }
+
+        function handlePointerMove(x, y) {
+            if (!isPointerDown) return;
+            const deltaX = x - previousTouch.x;
+            const deltaY = y - previousTouch.y;
+
+            baseYaw -= deltaX * sensitivity;
+            basePitch -= deltaY * sensitivity;
+
+            basePitch = Math.max(-Math.PI / 2.1, Math.min(Math.PI / 2.1, basePitch));
+
+            weaponSwayX = THREE.MathUtils.clamp(weaponSwayX + deltaX * 0.0003, -0.04, 0.04);
+            weaponSwayY = THREE.MathUtils.clamp(weaponSwayY - deltaY * 0.0003, -0.04, 0.04);
+
+            previousTouch.x = x;
+            previousTouch.y = y;
+        }
+
+        function handlePointerEnd() {
+            isPointerDown = false;
+        }
+
+        const touchZone = document.getElementById('touch-zone');
+        touchZone.addEventListener('touchstart', (e) => {
+            const touch = e.touches[0];
+            handlePointerStart(touch.clientX, touch.clientY);
+        }, { passive: true });
+
+        touchZone.addEventListener('touchmove', (e) => {
+            const touch = e.touches[0];
+            handlePointerMove(touch.clientX, touch.clientY);
+        }, { passive: true });
+
+        window.addEventListener('touchend', handlePointerEnd);
+
+        window.addEventListener('mousedown', (e) => {
+            if (e.target.tagName === 'BUTTON' || e.target.classList.contains('control-btn')) return;
+            handlePointerStart(e.clientX, e.clientY);
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            handlePointerMove(e.clientX, e.clientY);
+        });
+
+        window.addEventListener('mouseup', handlePointerEnd);
+
+
+        // --- 에임 타겟 시스템 ---
+        const targetGroup = new THREE.Group();
+        scene.add(targetGroup);
+
+        const targets = [];
+        const maxTargets = 4;
+
+        function createTarget() {
+            const geom = new THREE.SphereGeometry(1.0, 32, 32);
+            const mat = new THREE.MeshStandardMaterial({ 
+                color: 0xff0055, 
+                emissive: 0xaa0033,
+                roughness: 0.1,
+                metalness: 0.8
+            });
+            const mesh = new THREE.Mesh(geom, mat);
+            
+            const x = (Math.random() - 0.5) * 32;
+            const y = 2 + Math.random() * 10;
+            const z = -15 - Math.random() * 10;
+            mesh.position.set(x, y, z);
+            mesh.castShadow = true;
+
+            const coreGeom = new THREE.SphereGeometry(0.3, 16, 16);
+            const coreMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+            const coreMesh = new THREE.Mesh(coreGeom, coreMat);
+            mesh.add(coreMesh);
+
+            targetGroup.add(mesh);
+            targets.push(mesh);
+        }
+
+        function initTargets() {
+            while(targets.length < maxTargets) {
+                createTarget();
+            }
+        }
+
+
+        // --- 사격 및 장전 시스템 ---
+        const raycaster = new THREE.Raycaster();
+        const centerPointer = new THREE.Vector2(0, 0);
+
+        function fire() {
+            const now = performance.now();
+            const config = weapons[currentWeaponKey];
+
+            if (now - lastFireTime < config.fireDelay) return;
+            if (isReloading) return;
+
+            if (currentAmmo <= 0) {
+                playSound('empty');
+                reload();
+                return;
+            }
+
+            currentAmmo--;
+            lastFireTime = now;
+            updateHUD();
+
+            playSound(currentWeaponKey === 'rifle' ? 'fire-rifle' : 'fire-sniper');
+
+            if (!isZoomed) {
+                crosshair.style.transform = 'translate(-50%, -50%) scale(1.8)';
+                setTimeout(() => {
+                    crosshair.style.transform = 'translate(-50%, -50%) scale(1)';
+                }, 80);
+            }
+
+            // 반동 가산
+            recoilPitch = Math.min(recoilPitch + config.recoilCamera, 0.15);
+
+            // 3D 총기 모델 후퇴 연출 (조준하지 않은 상태이거나 라이플인 경우에만 적용하여 가시성 유지)
+            if (currentWeaponKey === 'rifle' || !isZoomed) {
+                weaponRecoilOffset = config.recoilWeapon;
+                weaponRecoilRotation = 0.25;
+            }
+
+            camera.updateMatrixWorld(true);
+            raycaster.setFromCamera(centerPointer, camera);
+            
+            const intersects = raycaster.intersectObjects(targets, true);
+
+            if (intersects.length > 0) {
+                let hitObject = intersects[0].object;
+                let hitTarget = null;
+                
+                while (hitObject) {
+                    if (targets.indexOf(hitObject) !== -1) {
+                        hitTarget = hitObject;
+                        break;
+                    }
+                    hitObject = hitObject.parent;
+                }
+
+                if (hitTarget) {
+                    // [수정 완료] 타격 사운드('hit') 및 파편 폭발 효과 전면 배제 (명중 타격 번쩍임 붉은 플래시 효과만 잔존)
+                    damageFlash.style.opacity = '0.5';
+                    setTimeout(() => damageFlash.style.opacity = '0', 60);
+
+                    score += config.damage * 10;
+                    updateHUD();
+
+                    scene.remove(hitTarget);
+                    targetGroup.remove(hitTarget);
+                    const index = targets.indexOf(hitTarget);
+                    if (index > -1) {
+                        targets.splice(index, 1);
+                    }
+
+                    setTimeout(createTarget, 300);
+                }
+            }
+        }
+
+        // 새 장전 애니메이션 함수
+        function reload() {
+            if (isReloading || currentAmmo === weapons[currentWeaponKey].maxAmmo) return;
+            isReloading = true;
+            reloadTimer = 0;
+            updateHUD();
+
+            // 조준 중 장전 시 강제로 줌 풀어줌 (FPS 국룰 모션 연출)
+            if (isZoomed) toggleZoom();
+
+            // 단계별 기계 사운드 트리거 (장전 애니메이션 기획에 동기화)
+            playSound('reload-out'); // 탄창 이탈 소리
+
+            setTimeout(() => {
+                if (isReloading) playSound('reload-in'); // 탄창 결합 소리
+            }, 450);
+
+            setTimeout(() => {
+                if (isReloading) playSound('reload-bolt'); // 노리쇠 전진 장전 완료 소리
+            }, 900);
+
+            setTimeout(() => {
+                if (isReloading) {
+                    currentAmmo = weapons[currentWeaponKey].maxAmmo;
+                    isReloading = false;
+                    updateHUD();
+                }
+            }, reloadDuration * 1000);
+        }
+
+        function toggleZoom() {
+            isZoomed = !isZoomed;
+            const btnAim = document.getElementById('btn-aim');
+            const config = weapons[currentWeaponKey];
+
+            if (isZoomed) {
+                targetWeaponPos = currentWeaponKey === 'rifle' ? adsRiflePos.clone() : adsSniperPos.clone();
+                btnAim.classList.add('active-zoom');
+                crosshair.style.opacity = '0';
+                
+                if (currentWeaponKey === 'sniper') {
+                    // 스나이퍼 조준 시 카메라 가림 방지 및 원형 스코프 HUD 활성화
+                    sniperModel.visible = false;
+                    setTimeout(() => {
+                        if (isZoomed) sniperScopeHud.style.display = 'flex';
+                    }, 100);
+                }
+            } else {
+                targetWeaponPos = hipfirePos.clone();
+                btnAim.classList.remove('active-zoom');
+                crosshair.style.opacity = '1';
+                sniperScopeHud.style.display = 'none';
+                
+                // 조준 해제 시 3D 모델 원상복구
+                if (currentWeaponKey === 'sniper') {
+                    sniperModel.visible = true;
+                }
+            }
+        }
+
+        function switchWeapon() {
+            if (isReloading) return;
+            
+            if (isZoomed) toggleZoom();
+
+            targetWeaponPos.y = -0.5;
+            
+            setTimeout(() => {
+                currentWeaponKey = currentWeaponKey === 'rifle' ? 'sniper' : 'rifle';
+                
+                if (currentWeaponKey === 'rifle') {
+                    rifleModel.visible = true;
+                    sniperModel.visible = false;
+                } else {
+                    rifleModel.visible = false;
+                    sniperModel.visible = true;
+                }
+
+                currentAmmo = weapons[currentWeaponKey].maxAmmo;
+                targetWeaponPos.y = hipfirePos.y;
+                updateHUD();
+                playSound('reload-bolt');
+            }, 180);
+        }
+
+        // --- 버튼 이벤트 연동 ---
+        const btnFire = document.getElementById('btn-fire');
+        const btnAim = document.getElementById('btn-aim');
+        const btnReload = document.getElementById('btn-reload');
+        const btnWeapon = document.getElementById('btn-weapon');
+
+        function attachControl(element, action) {
+            element.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                action();
+            });
+        }
+
+        attachControl(btnFire, fire);
+        attachControl(btnAim, toggleZoom);
+        attachControl(btnReload, reload);
+        attachControl(btnWeapon, switchWeapon);
+
+        let fireInterval;
+        btnFire.addEventListener('touchstart', (e) => {
+            e.stopPropagation();
+            if (currentWeaponKey === 'rifle') {
+                fireInterval = setInterval(fire, 150);
+            }
+        }, { passive: true });
+
+        btnFire.addEventListener('touchend', () => {
+            clearInterval(fireInterval);
+        });
+
+        // --- PC 단축키 매핑 ---
+        window.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+        });
+
+        window.addEventListener('keydown', (e) => {
+            const key = e.key.toLowerCase();
+            if (key === 'r') {
+                reload();
+            } else if (key === 'q') {
+                switchWeapon();
+            }
+        });
+
+        window.addEventListener('mousedown', (e) => {
+            if (e.target.tagName === 'BUTTON' || e.target.classList.contains('control-btn')) return;
+            if (e.button === 2) {
+                toggleZoom();
+            } else if (e.button === 0) {
+                fire();
+            }
+        });
+
+
+        window.addEventListener('resize', onWindowResize, false);
+
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+
+        // --- 게임 업데이트 루프 ---
+        const clock = new THREE.Clock();
+
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            const delta = clock.getDelta();
+            const elapsed = clock.getElapsedTime();
+
+            // 반동 복구
+            recoilPitch = THREE.MathUtils.lerp(recoilPitch, 0, delta * 8.0);
+            if (recoilPitch < 0.0001) recoilPitch = 0;
+
+            // 시점 보간
+            yaw = THREE.MathUtils.lerp(yaw, baseYaw, 0.25);
+            pitch = THREE.MathUtils.lerp(pitch, basePitch, 0.25);
+
+            const euler = new THREE.Euler(pitch + recoilPitch, yaw, 0, 'YXZ');
+            camera.quaternion.setFromEuler(euler);
+
+            // [추가 완료] 기계적인 3D 총기 장전 애니메이션 구현
+            if (isReloading) {
+                reloadTimer += delta;
+                let progress = reloadTimer / reloadDuration; // 0.0 ~ 1.0
+                if (progress > 1) progress = 1;
+
+                // 3단계 프레임에 따른 입체적인 회전과 밀림 가속도 보간
+                if (progress < 0.3) {
+                    // 1단계: 탄창 제거 시 아래로 기울여 내림
+                    let p = progress / 0.3;
+                    targetWeaponPos.set(0.20, -0.45, -0.35);
+                    targetWeaponRot.set(-0.6 * p, -0.15 * p, -0.2 * p);
+                } else if (progress < 0.7) {
+                    // 2단계: 새 탄창 결합 완료 시 약간 흔들어 주는 피드백 가미
+                    let p = (progress - 0.3) / 0.4;
+                    let shake = Math.sin(progress * 50) * 0.005;
+                    targetWeaponPos.set(0.20, -0.45 + shake, -0.35);
+                    targetWeaponRot.set(-0.6, -0.15, -0.2);
+                } else {
+                    // 3단계: 노리쇠를 전진시키며 본래 파지 자세로 돌아옴
+                    let p = (progress - 0.7) / 0.3;
+                    targetWeaponPos.lerpVectors(new THREE.Vector3(0.20, -0.45, -0.35), hipfirePos, p);
+                    targetWeaponRot.set(-0.6 * (1 - p), -0.15 * (1 - p), -0.2 * (1 - p));
+                }
+            } else {
+                // 비장전 평상시에는 힙포지션 및 조준 모션 선형 보간
+                const lerpFactor = isZoomed ? 0.25 : 0.18;
+                targetWeaponPos.copy(isZoomed ? (currentWeaponKey === 'rifle' ? adsRiflePos : adsSniperPos) : hipfirePos);
+                targetWeaponRot.set(0, 0, 0);
+            }
+
+            // 회전 및 포지션 스무딩 보간
+            const lerpFactor = isZoomed ? 0.25 : 0.18;
+            currentWeaponPos.lerp(targetWeaponPos, lerpFactor);
+            currentWeaponRot.lerp(targetWeaponRot, lerpFactor);
+
+            weaponSwayX = THREE.MathUtils.lerp(weaponSwayX, 0, 0.1);
+            weaponSwayY = THREE.MathUtils.lerp(weaponSwayY, 0, 0.1);
+
+            weaponRecoilOffset = THREE.MathUtils.lerp(weaponRecoilOffset, 0, 0.15);
+            weaponRecoilRotation = THREE.MathUtils.lerp(weaponRecoilRotation, 0, 0.15);
+
+            // 무기 좌표 업데이트
+            weaponContainer.position.set(
+                currentWeaponPos.x - weaponSwayX * (isZoomed ? 0.2 : 1.0),
+                currentWeaponPos.y + weaponSwayY * (isZoomed ? 0.2 : 1.0),
+                currentWeaponPos.z + weaponRecoilOffset
+            );
+            
+            weaponContainer.rotation.set(
+                currentWeaponRot.x + weaponRecoilRotation,
+                currentWeaponRot.y - weaponSwayX * 0.5,
+                currentWeaponRot.z
+            );
+
+            const targetFov = isZoomed ? weapons[currentWeaponKey].zoomFov : weapons[currentWeaponKey].fov;
+            if (Math.abs(camera.fov - targetFov) > 0.1) {
+                camera.fov = THREE.MathUtils.lerp(camera.fov, targetFov, 0.2);
+                camera.updateProjectionMatrix();
+            }
+
+            targets.forEach((target, i) => {
+                target.position.y += Math.sin(elapsed * 2.5 + i) * 0.008;
+                target.rotation.y += 0.015;
+            });
+
+            renderer.render(scene, camera);
+        }
+
+
+        // --- 로딩 시작 핸들러 ---
+        document.getElementById('btn-start').addEventListener('click', () => {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            document.getElementById('start-screen').style.display = 'none';
+            
+            initTargets();
+            updateHUD();
+            animate();
+        });
+    </script>
+</body>
+</html>
